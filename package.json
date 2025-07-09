@@ -1,0 +1,54 @@
+{
+  "name": "node-affinity",
+  "version": "0.0.1",
+  "description": "node-affinity",
+  "keywords": [
+    "pepr",
+    "k8s",
+    "policy-engine",
+    "pepr-module",
+    "security"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "pepr": {
+    "uuid": "node-affinity",
+    "onError": "reject",
+    "webhookTimeout": 10,
+    "customLabels": {
+      "namespace": {
+        "pepr.dev": ""
+      }
+    },
+    "alwaysIgnore": {
+      "namespaces": []
+    },
+    "admission": {
+      "alwaysIgnore": {
+        "namespaces": []
+      }
+    },
+    "watch": {
+      "alwaysIgnore": {
+        "namespaces": []
+      }
+    },
+    "includedFiles": [],
+    "env": {}
+  },
+  "scripts": {
+    "k3d-setup": "k3d cluster create node-affinity --agents=3 --k3s-arg '--debug@server:0' --wait && kubectl rollout status deployment -n kube-system",
+    "e2e": "npx vitest run e2e/e2e.test.ts"
+  },
+  "dependencies": {
+    "pepr": "0.51.5-nightly.11",
+    "undici": "^7.0.1"
+  },
+  "overrides": {
+    "brace-expansion": "1.1.11"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.4"
+  }
+}
